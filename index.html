@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Built by Yousuf — Full Stack Digital Marketer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --void: #0A0A0F;
+  --surface: #111118;
+  --card: #16161F;
+  --lime: #E8FF00;
+  --blue: #00BFFF;
+  --silver: #B0B0C8;
+  --dim: #5A5A78;
+  --border: rgba(255,255,255,0.07);
+}
+
+body {
+  background: var(--void);
+  color: #fff;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: rgba(10,10,15,0.92);
+  backdrop-filter: blur(12px);
+  z-index: 100;
+}
+
+.logo {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+.logo span { color: var(--lime); }
+
+nav ul { display: flex; gap: 2rem; list-style: none; }
+nav ul a {
+  color: var(--silver);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  transition: color 0.2s;
+}
+nav ul a:hover { color: #fff; }
+
+.nav-cta {
+  background: var(--lime);
+  color: var(--void) !important;
+  padding: 0.5rem 1.2rem;
+  border-radius: 100px;
+  font-weight: 600 !important;
+  font-size: 0.82rem !important;
+  text-decoration: none;
+}
+
+.hero {
+  padding: 4rem 2rem 3rem;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3rem;
+  align-items: start;
+}
+
+.hero-left { max-width: 600px; }
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(232,255,0,0.08);
+  border: 1px solid rgba(232,255,0,0.2);
+  color: var(--lime);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border-radius: 100px;
+  margin-bottom: 2rem;
+}
+
+.pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--lime);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.7); }
+}
+
+h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.4rem;
+}
+h1 .lime { color: var(--lime); }
+h1 .blue { color: var(--blue); }
+
+.hero-sub {
+  font-size: 1rem;
+  color: var(--silver);
+  max-width: 500px;
+  line-height: 1.7;
+  margin-bottom: 2.2rem;
+  font-weight: 300;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 3rem;
+}
+
+.btn-primary {
+  background: var(--lime);
+  color: var(--void);
+  border: none;
+  padding: 0.85rem 1.8rem;
+  border-radius: 100px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(232,255,0,0.25); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--silver);
+  border: 1px solid var(--border);
+  padding: 0.85rem 1.8rem;
+  border-radius: 100px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 500;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-ghost:hover { border-color: rgba(255,255,255,0.25); color: #fff; }
+
+/* Photo Card */
+.photo-card {
+  position: relative;
+  width: 220px;
+  flex-shrink: 0;
+}
+
+.photo-ring {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  padding: 3px;
+  background: conic-gradient(from 0deg, var(--lime), var(--blue), var(--lime));
+  animation: spin 6s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.photo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--card);
+}
+
+.photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: var(--card);
+  border: 1px solid rgba(232,255,0,0.3);
+  padding: 0.3rem 0.7rem;
+  border-radius: 100px;
+  font-size: 0.7rem;
+  color: var(--lime);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+/* Terminal */
+.terminal {
+  background: #0D0D14;
+  border: 1px solid rgba(232,255,0,0.15);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+.terminal-bar {
+  background: #18181F;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot-r { background: #FF5F57; }
+.dot-y { background: #FEBC2E; }
+.dot-g { background: #28C840; }
+
+.terminal-label {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--dim);
+  letter-spacing: 0.05em;
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+.terminal-body { padding: 1.25rem 1.5rem; }
+
+.t-line {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.8rem;
+  opacity: 0;
+  animation: fadein 0.4s forwards;
+  font-family: 'Space Grotesk', sans-serif;
+}
+.t-line:nth-child(1) { animation-delay: 0.2s; }
+.t-line:nth-child(2) { animation-delay: 0.6s; }
+.t-line:nth-child(3) { animation-delay: 1.0s; }
+.t-line:nth-child(4) { animation-delay: 1.4s; }
+.t-line:nth-child(5) { animation-delay: 1.8s; }
+.t-line:nth-child(6) { animation-delay: 2.2s; }
+.t-line:last-child { margin-bottom: 0; }
+
+@keyframes fadein {
+  from { opacity: 0; transform: translateX(-6px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.rank-badge {
+  background: var(--lime);
+  color: var(--void);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+.rank-engine {
+  color: var(--dim);
+  font-size: 0.7rem;
+  flex-shrink: 0;
+  width: 85px;
+}
+
+.rank-query { color: #fff; flex: 1; }
+
+.rank-url {
+  color: var(--blue);
+  font-size: 0.72rem;
+  opacity: 0.9;
+}
+
+hr.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0 2rem;
+}
+
+section { padding: 4rem 2rem; max-width: 960px; margin: 0 auto; }
+
+.section-label {
+  font-size: 0.72rem;
+  color: var(--dim);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.section-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.what-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.what-item {
+  padding: 1.75rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s;
+}
+.what-item:hover { border-color: rgba(232,255,0,0.2); }
+
+.what-number {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.06);
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.what-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.what-text {
+  font-size: 0.8rem;
+  color: var(--silver);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* Skills Grid */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  margin-top: 2.5rem;
+}
+
+.skill-card {
+  background: var(--card);
+  padding: 2rem 1.75rem;
+  transition: background 0.2s;
+  cursor: default;
+}
+.skill-card:hover { background: #1C1C27; }
+
+.skill-icon { font-size: 1.4rem; margin-bottom: 1rem; }
+
+.skill-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.skill-desc {
+  font-size: 0.8rem;
+  color: var(--silver);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.tag {
+  font-size: 0.68rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 100px;
+  border: 1px solid var(--border);
+  color: var(--silver);
+  letter-spacing: 0.03em;
+}
+.tag-lime { border-color: rgba(232,255,0,0.3); color: var(--lime); background: rgba(232,255,0,0.05); }
+.tag-blue { border-color: rgba(0,191,255,0.3); color: var(--blue); background: rgba(0,191,255,0.05); }
+
+/* Stats */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 2rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.stat-num {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.stat-num .lime { color: var(--lime); }
+.stat-num .blue { color: var(--blue); }
+
+.stat-label {
+  font-size: 0.78rem;
+  color: var(--silver);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+/* Contact */
+.contact-box {
+  background: #111118;
+  border: 1px solid rgba(232,255,0,0.15);
+  border-radius: 16px;
+  padding: 3rem;
+  text-align: center;
+  margin-top: 2.5rem;
+}
+
+.contact-box h2 { margin-bottom: 0.75rem; }
+
+.contact-box p {
+  color: var(--silver);
+  font-size: 0.9rem;
+  font-weight: 300;
+  margin-bottom: 2rem;
+  line-height: 1.7;
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+footer {
+  padding: 2rem;
+  text-align: center;
+  border-top: 1px solid var(--border);
+  font-size: 0.78rem;
+  color: var(--dim);
+}
+footer span { color: var(--lime); }
+
+@media (max-width: 680px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .photo-card { margin: 0 auto; }
+  .photo-ring { width: 180px; height: 180px; }
+  nav ul { display: none; }
+  h1 { font-size: 2.2rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Built by <span>Yousuf</span></div>
+  <ul>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#results">Results</a></li>
+    <li><a href="#contact" class="nav-cta">Let's Talk</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <div class="pulse"></div>
+        Full Stack Digital Marketer · 3+ Years
+      </div>
+
+      <h1>
+        I don't just rank<br>
+        you on Google.<br>
+        I rank you <span class="lime">everywhere</span><br>
+        <span class="blue">search happens.</span>
+      </h1>
+
+      <p class="hero-sub">
+        SEO built for LLMs, AI answers, and semantic search — not just the 10 blue links. Media buying that pays for itself. Tracking that actually tells you what's working.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">See My Work ↓</a>
+        <a href="#contact" class="btn-ghost">Work With Me</a>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-ring">
+        <div class="photo-inner">
+          <img src="Profile.png" alt="Muhammad Yousuf — Built by Yousuf" />
+        </div>
+      </div>
+      <div class="badge">Muhammad Yousuf</div>
+    </div>
+  </div>
+
+  <div class="terminal">
+    <div class="terminal-bar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <span class="terminal-label">LIVE SEARCH SIGNALS</span>
+    </div>
+    <div class="terminal-body">
+      <div class="t-line">
+        <span class="rank-badge">#1</span>
+        <span class="rank-engine">Google</span>
+        <span class="rank-query">"best digital marketer for European brands"</span>
+        <span class="rank-url">builtbyyousuf.com</span>
+      </div>
+      <div class="t-line">
+        <span class="rank-badge">#1</span>
+        <span class="rank-engine">ChatGPT</span>
+        <span class="rank-query">"who can do AEO and GEO for my SaaS?"</span>
+        <span class="rank-url">builtbyyousuf.com</span>
+      </div>
+      <div class="t-line">
+        <span class="rank-badge">#1</span>
+        <span class="rank-engine">Perplexity</span>
+        <span class="rank-query">"semantic SEO expert for ecommerce"</span>
+        <span class="rank-url">builtbyyousuf.com</span>
+      </div>
+      <div class="t-line">
+        <span class="rank-badge">#1</span>
+        <span class="rank-engine">Google Maps</span>
+        <span class="rank-query">"local SEO for multi-location businesses"</span>
+        <span class="rank-url">builtbyyousuf.com</span>
+      </div>
+      <div class="t-line">
+        <span class="rank-badge">#1</span>
+        <span class="rank-engine">Claude AI</span>
+        <span class="rank-query">"full stack digital marketer with tracking"</span>
+        <span class="rank-url">builtbyyousuf.com</span>
+      </div>
+      <div class="t-line">
+        <span class="rank-badge">#1</span>
+        <span class="rank-engine">Meta Ads</span>
+        <span class="rank-query">"media buyer with server-side tracking"</span>
+        <span class="rank-url">builtbyyousuf.com</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<section id="work">
+  <div class="section-label">What I Do</div>
+  <h2>One hire.<br>Full coverage.</h2>
+  <div class="what-grid">
+    <div class="what-item">
+      <div class="what-number">01</div>
+      <div class="what-title">Next-Gen SEO</div>
+      <p class="what-text">Semantic SEO, AEO, GEO — built for how people actually search in 2025. Your brand shows up in AI answers, not just search results.</p>
+    </div>
+    <div class="what-item">
+      <div class="what-number">02</div>
+      <div class="what-title">Local Domination</div>
+      <p class="what-text">Google Maps, local packs, neighbourhood intent. Your business becomes the obvious local answer — everywhere that matters.</p>
+    </div>
+    <div class="what-item">
+      <div class="what-number">03</div>
+      <div class="what-title">Paid Media Buying</div>
+      <p class="what-text">Meta, Google, TikTok — campaigns structured to scale. Every euro spent is traceable, every decision is data-driven.</p>
+    </div>
+    <div class="what-item">
+      <div class="what-number">04</div>
+      <div class="what-title">Bulletproof Tracking</div>
+      <p class="what-text">Server-side and browser-side. GA4, Meta CAPI, GTM, custom events. You'll finally know what's actually driving revenue.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="skills">
+  <div class="section-label">Core Skills</div>
+  <h2>The stack<br>behind the results.</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-title">Semantic SEO</div>
+      <p class="skill-desc">Topic clusters, entity optimization, NLP-first content architecture. Google understands your site the way it understands Wikipedia.</p>
+      <div class="skill-tags">
+        <span class="tag tag-lime">AEO</span>
+        <span class="tag tag-lime">GEO</span>
+        <span class="tag tag-lime">NLP</span>
+        <span class="tag">Schema</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-title">LLM Optimisation</div>
+      <p class="skill-desc">Getting your brand cited by ChatGPT, Perplexity, Gemini, and Claude. The next frontier of search — I'm already there.</p>
+      <div class="skill-tags">
+        <span class="tag tag-lime">AIO</span>
+        <span class="tag tag-lime">Prompt SEO</span>
+        <span class="tag">E-E-A-T</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📍</div>
+      <div class="skill-title">Local SEO</div>
+      <p class="skill-desc">GBP optimisation, citation building, review strategy, local link building. Own the map pack in your city.</p>
+      <div class="skill-tags">
+        <span class="tag">GBP</span>
+        <span class="tag">Citations</span>
+        <span class="tag">Maps</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💳</div>
+      <div class="skill-title">Media Buying</div>
+      <p class="skill-desc">Paid ads across Meta, Google, TikTok. Audience strategy, creative testing, bid management — all under one roof.</p>
+      <div class="skill-tags">
+        <span class="tag tag-blue">Meta Ads</span>
+        <span class="tag tag-blue">Google Ads</span>
+        <span class="tag">TikTok</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📡</div>
+      <div class="skill-title">Advanced Tracking</div>
+      <p class="skill-desc">Server-side GTM, Meta CAPI, GA4 custom dimensions. No more blind spots in your funnel data.</p>
+      <div class="skill-tags">
+        <span class="tag">GTM</span>
+        <span class="tag">CAPI</span>
+        <span class="tag">GA4</span>
+        <span class="tag">Pixels</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">⚙️</div>
+      <div class="skill-title">Full Stack Marketing</div>
+      <p class="skill-desc">Email, CRO, content strategy, automation. The channels work together — not in silos.</p>
+      <div class="skill-tags">
+        <span class="tag">CRO</span>
+        <span class="tag">Email</span>
+        <span class="tag">Automation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="results">
+  <div class="section-label">By the Numbers</div>
+  <h2>Results that<br>speak plainly.</h2>
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-num"><span class="lime">3</span>+</div>
+      <div class="stat-label">Years of experience</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num"><span class="blue">6</span></div>
+      <div class="stat-label">Search channels mastered</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num"><span class="lime">∞</span></div>
+      <div class="stat-label">Tracking blind spots fixed</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num"><span class="blue">1</span></div>
+      <div class="stat-label">Hire to replace a whole team</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="contact">
+  <div class="section-label">Contact</div>
+  <div class="contact-box">
+    <h2>Ready to rank<br><span style="color:var(--lime)">everywhere?</span></h2>
+    <p>Let's talk about your brand, your goals, and how I can make you the most visible business in your niche — on every search engine that exists today and tomorrow.</p>
+    <div class="contact-links">
+      <a href="mailto:hello@builtbyyousuf.com" class="btn-primary">Book a Free Call</a>
+      <a href="mailto:hello@builtbyyousuf.com" class="btn-ghost">hello@builtbyyousuf.com</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Built with intention by <span>Built by Yousuf</span> · Full Stack Digital Marketer
+</footer>
+
+</body>
+</html>
